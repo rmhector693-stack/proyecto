@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portafolio - Hector RM</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family: 'Montserrat', sans-serif;
+    color:#333;
+}
+
+/* NAVBAR */
+nav{
+    position:fixed;
+    top:0;
+    width:100%;
+    display:flex;
+    justify-content:flex-end;
+    padding:20px 80px;
+    background:#0f172a;
+    z-index:1000;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:35px;
+}
+
+nav ul li a{
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+    transition:.3s;
+}
+
+nav ul li a:hover{
+    color:#38bdf8;
+}
+
+/* HERO */
+.hero{
+    height:100vh;
+    background:url("fondo.avif") center/cover no-repeat;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    color:white;
+    position:relative;
+}
+
+.hero::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,0.40);
+}
+
+.hero-content{
+    position:relative;
+    z-index:2;
+}
+
+.hero h1{
+    font-size:55px;
+    margin-bottom:15px;
+    font-weight: 700;
+}
+
+.hero p{
+    font-size:22px;
+    color:#e2e8f0;
+}
+
+/* SECCIONES */
+section{
+    padding:120px 10%;
+}
+
+/* CENTRADO DE SUBTITULOS DE SECCIÓN (PROYECTOS, HABILIDADES, EMPRESAS, CONTACTO) */
+#proyectos h2, #habilidades h2, #empresas h2, #contacto h2 {
+    text-align: center;
+    font-size: 36px;
+    margin-bottom: 60px;
+    font-weight: 700;
+}
+
+#sobre-mi, #habilidades, #formacion {
+    background: #1e293b;
+    color: white;
+}
+
+#proyectos, #empresas, #contacto {
+    background: #f8fafc;
+}
+
+/* SOBRE MI */
+.sobre-contenedor{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:70px;
+    flex-wrap:wrap;
+}
+
+.sobre-img img{
+    width:260px;
+    height:260px;
+    object-fit:cover;
+    border-radius:20px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.4);
+    border: 3px solid #38bdf8;
+}
+
+.sobre-texto{
+    max-width:600px;
+}
+
+.sobre-texto h2{
+    font-size:32px;
+    color: #38bdf8;
+    text-align: left; 
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+.sobre-texto p{
+    font-size:18px;
+    line-height:1.8;
+    margin-bottom:25px;
+    color: #cbd5e1;
+}
+
+.sobre-texto .btn{
+    display:block;
+    width:fit-content;
+    margin:0 auto;
+}
+
+.btn{
+    display:inline-block;
+    padding:12px 30px;
+    background:#38bdf8;
+    color:#0f172a;
+    text-decoration:none;
+    border-radius:30px;
+    font-weight: bold;
+    transition:.3s;
+}
+
+.btn:hover{
+    background:white;
+}
+
+/* CARDS CONFIGURACIÓN */
+.owl-stage {
+    display: flex !important;
+}
+
+.card, .habilidad-card, .empresa-card {
+    background:#0f172a; 
+    color: white;
+    padding:40px 30px;
+    border-radius:20px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.1);
+    margin:15px 5px;
+    transition:.3s;
+    display: flex;
+    flex-direction: column;
+    height: calc(100% - 30px); 
+}
+
+/* CENTRADO DE TÍTULOS EN CARDS */
+.card h3, .habilidad-card h3, .empresa-card h3 { 
+    color: #38bdf8; 
+    margin-bottom: 15px; 
+    font-weight: 700;
+    text-align: center; 
+}
+
+.card p, .habilidad-card p, .empresa-card p { 
+    color: #cbd5e1; 
+    font-size: 15px; 
+    line-height: 1.6;
+    flex-grow: 1;
+    text-align: left; 
+}
+
+.card { border-bottom: 4px solid #38bdf8; }
+.habilidad-card { background:#334155; border-top: 4px solid #38bdf8; }
+.empresa-card { background:#0f172a; }
+
+.empresa-card img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+    border-radius:15px;
+    margin-bottom:20px;
+    filter: brightness(0.8);
+    flex-shrink: 0;
+}
+
+/* HABILIDADES GRID */
+.habilidades-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:30px;
+}
+
+/* FORMACION ACADEMICA (NORMALIDAD RESTAURADA) */
+.formacion-contenedor{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:70px;
+    flex-wrap:wrap;
+}
+
+.formacion-texto{
+    max-width:600px;
+}
+
+.formacion-texto h2{ 
+    font-size: 32px;
+    color: #38bdf8; 
+    text-align: left; 
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+.formacion-texto p{ 
+    font-size:18px; 
+    line-height:1.8; 
+    margin-bottom:15px; 
+    color: #cbd5e1; 
+}
+
+.formacion-img img{
+    width:260px;
+    height:260px;
+    object-fit:cover;
+    border-radius:20px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.4);
+    border: 3px solid #38bdf8;
+}
+
+/* CONTACTO */
+.contacto-contenedor{
+    display:flex;
+    justify-content:center;
+    gap:40px;
+    flex-wrap:wrap;
+}
+
+.contacto-card{
+    background:#1e293b;
+    color: white;
+    padding:35px 40px;
+    border-radius:20px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.1);
+    min-width:280px;
+    transition:.3s;
+    border-left: 5px solid #38bdf8;
+    text-align: center;
+}
+
+/* FOOTER */
+footer{
+    background:#0f172a;
+    color:white;
+    text-align:center;
+    padding:25px;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    nav{ padding:20px; justify-content:center; }
+    .sobre-contenedor, .formacion-contenedor{ flex-direction:column; text-align:center; }
+    .sobre-texto h2, .formacion-texto h2 { text-align: center; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<ul>
+<li><a href="#sobre-mi">Sobre mí</a></li>
+<li><a href="#proyectos">Proyectos</a></li>
+<li><a href="#habilidades">Habilidades</a></li>
+<li><a href="#empresas">Empresas</a></li>
+<li><a href="#contacto">Contacto</a></li>
+</ul>
+</nav>
+
+<div class="hero">
+<div class="hero-content">
+<h1>Hola, soy Héctor 🖥️</h1>
+<p>Desarrollador Web | HTML | CSS | JavaScript</p>
+</div>
+</div>
+
+<section id="sobre-mi">
+<div class="sobre-contenedor">
+<div class="sobre-img">
+<img src="perfil.jfif" alt="Foto Hector">
+</div>
+<div class="sobre-texto">
+<h2>Sobre mí</h2>
+<p>
+Soy desarrollador web en formación con enfoque en el desarrollo de soluciones digitales modernas, funcionales y responsivas. 
+Cuento con experiencia en la construcción de interfaces utilizando HTML, CSS y JavaScript, aplicando buenas prácticas 
+de estructuración, diseño y usabilidad.
+</p>
+<p>Participo activamente en el aprendizaje de nuevas tecnologías para ofrecer resultados óptimos en cada proyecto.</p>
+<a href="#proyectos" class="btn">Ver mis trabajos</a>
+</div>
+</div>
+</section>
+
+<section id="proyectos">
+<h2>Mis Proyectos</h2>
+<div class="owl-carousel owl-theme">
+<div class="card">
+<h3>Portafolio Web</h3>
+<p>Participé en la creación de un portafolio web profesional, enfocado en ofrecer un diseño moderno y totalmente responsivo. El proyecto se orientó a mostrar información personal y profesional de manera clara, accesible y adaptable a distintos dispositivos.</p>
+</div>
+<div class="card">
+<h3>Sistema Vehicular</h3>
+<p>Durante el desarrollo de este proyecto participé en el diseño e implementación de un sistema vehicular orientado a la validación de circulación, optimizando la lógica de negocio.</p>
+</div>
+<div class="card">
+<h3>CRUD Básico</h3>
+<p>Participé en la implementación de un sistema CRUD orientado a la gestión eficiente de datos. El proyecto se centró en garantizar una estructura lógica y clara para el manejo de información.</p>
+</div>
+</div>
+</section>
+
+<section id="habilidades">
+<h2>Habilidades</h2>
+<div class="habilidades-grid">
+<div class="habilidad-card">
+<h3>HTML</h3>
+<p>Creación de estructuras semánticas claras y accesibles, garantizando que los proyectos cumplieran con estándares internacionales y ofrecieran una experiencia inclusiva.</p>
+</div>
+<div class="habilidad-card">
+<h3>CSS</h3>
+<p>Aplicación de técnicas modernas de diseño responsivo y sistemas de distribución como Flexbox y Grid, garantizando interfaces adaptables y consistentes.</p>
+</div>
+<div class="habilidad-card">
+<h3>JavaScript</h3>
+<p>Implementación de funcionalidades dinámicas y mejora de la experiencia del usuario mediante la manipulación directa del DOM y lógica de programación eficiente.</p>
+</div>
+</div>
+</section>
+
+<section id="empresas">
+<h2>Empresas donde he trabajado</h2>
+<div class="owl-carousel owl-theme">
+<div class="empresa-card">
+<img src="mercado.png" alt="Mercado Libre">
+<h3>Mercado Libre</h3>
+<p>Como desarrollador frontend participé en la construcción de interfaces modernas y responsivas, enfocadas en mejorar la interacción del usuario y garantizar la compatibilidad multiplataforma.</p>
+</div>
+<div class="empresa-card">
+<img src="banco.jfif" alt="BBVA">
+<h3>BBVA</h3>
+<p>Como practicante en sistemas participé activamente en el soporte técnico y en la gestión de procesos informáticos, atendiendo incidencias y colaborando en la administración de datos corporativos.</p>
+</div>
+<div class="empresa-card">
+<img src="amazon.png" alt="Amazon">
+<h3>Amazon</h3>
+<p>Dentro del área de soporte técnico participé en la resolución de incidencias de sistemas y aplicaciones, diagnosticando problemas de manera eficiente para garantizar la continuidad operativa.</p>
+</div>
+</div>
+</section>
+
+<section id="formacion">
+<div class="formacion-contenedor">
+<div class="formacion-texto">
+<h2>Formación Académica</h2>
+<p><strong>Ingeniero en Sistemas Computacionales</strong></p>
+<p>Cursé mis estudios en la Universidad de Ecatepec (2022 - 2025). Me especialicé en desarrollo web y programación, adquiriendo conocimientos sólidos en lenguajes como HTML, CSS y JavaScript, así como en bases de datos.</p>
+<p>Esta formación me proporcionó una base sólida para desempeñarme en el ámbito profesional, combinando competencias técnicas con un enfoque en la innovación.</p>
+</div>
+<div class="formacion-img">
+<img src="une.png" alt="Formación Académica">
+</div>
+</div>
+</section>
+
+<section id="contacto">
+<h2>Contacto</h2>
+<div class="contacto-contenedor">
+<div class="contacto-card">
+<h3>Teléfono</h3>
+<p>+52 55 8745 4567</p>
+</div>
+<div class="contacto-card">
+<h3>Correo</h3>
+<p>rom1223@gmail.com</p>
+</div>
+<div class="contacto-card">
+<h3>Redes Sociales</h3>
+<p>Instagram: inge_213</p>
+<p>Facebook: ingesistemas</p>
+</div>
+</div>
+</section>
+
+<footer>
+<p>© 2026 Hector RM - Portafolio Profesional</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+
+<script>
+$('.owl-carousel').owlCarousel({
+    loop:true,
+    margin:20,
+    nav:false,
+    autoplay:true,
+    autoplayTimeout:4000,
+    responsive:{
+        0:{items:1},
+        600:{items:2},
+        1000:{items:3}
+    }
+});
+</script>
+
+</body>
+</html>
